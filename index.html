@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flipkart Gridlocks Hackathon R2 — Parking Intelligence</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .container { max-width: 720px; padding: 40px 24px; text-align: center; }
+  .badge { display: inline-block; background: #1e293b; color: #60a5fa; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 20px; }
+  h1 { font-size: 32px; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
+  .subtitle { font-size: 16px; color: #94a3b8; margin-bottom: 40px; }
+  .cards { display: grid; gap: 16px; }
+  .card { display: block; background: #1e293b; border-radius: 12px; padding: 24px; text-decoration: none; color: inherit; border: 1px solid #334155; transition: all 0.2s; text-align: left; }
+  .card:hover { border-color: #60a5fa; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(96, 165, 250, 0.15); }
+  .card-icon { font-size: 28px; margin-bottom: 8px; }
+  .card-title { font-size: 18px; font-weight: 600; color: #f8fafc; margin-bottom: 4px; }
+  .card-desc { font-size: 14px; color: #94a3b8; line-height: 1.5; }
+  .card-arrow { float: right; color: #60a5fa; font-size: 20px; margin-top: -28px; }
+  .footer { margin-top: 40px; font-size: 13px; color: #475569; }
+  .footer a { color: #60a5fa; text-decoration: none; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+  .stat { background: #1e293b; border-radius: 8px; padding: 16px; border: 1px solid #334155; }
+  .stat-value { font-size: 24px; font-weight: 700; color: #f8fafc; }
+  .stat-label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+  @media (max-width: 480px) { h1 { font-size: 24px; } .stats { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">Theme 2 — Parking Intelligence</div>
+  <h1>AI-Driven Parking Hotspot Analysis</h1>
+  <p class="subtitle">Detecting illegal parking hotspots and quantifying congestion impact in Bengaluru</p>
+
+  <div class="cards">
+    <a href="Theme1-Implementation/hotspot_heatmap.html" class="card" target="_blank">
+      <div class="card-icon">🗺️</div>
+      <div class="card-arrow">→</div>
+      <div class="card-title">Interactive Hotspot Heatmap</div>
+      <div class="card-desc">Visualize 1,338 parking violation hotspots across Bengaluru. Color-coded by severity (Critical / High / Medium) with clickable markers showing congestion scores, enforcement approval rates, and vehicle composition.</div>
+    </a>
+
+    <a href="Theme1-Implementation/enforcement_priority_report.html" class="card" target="_blank">
+      <div class="card-icon">📊</div>
+      <div class="card-arrow">→</div>
+      <div class="card-title">Enforcement Priority Report</div>
+      <div class="card-desc">Ranked priority list of all hotspots with congestion-impact scores, junction proximity analysis, temporal profiles, enforcement intelligence (approval rates), and recommended patrol schedules.</div>
+    </a>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">298K</div>
+      <div class="stat-label">Violations Analyzed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">1,338</div>
+      <div class="stat-label">Hotspots Detected</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">455</div>
+      <div class="stat-label">Critical Zones</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Flipkart Gridlocks Hackathon R2 — Built with Python, Folium, Scikit-learn & Pandas
+  </div>
+</div>
+</body>
+</html>
