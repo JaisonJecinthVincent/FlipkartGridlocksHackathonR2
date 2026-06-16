@@ -1,0 +1,182 @@
+════════════════════════════════════════════════════════════════════════════════
+  Bengaluru Traffic Violations - Offence Code Analysis
+  Generated : 2026-06-16  12:16:07
+════════════════════════════════════════════════════════════════════════════════
+  Source file   : E:\Flipkart Gridlocks Hacakthon 2.0 R2\Theme1\jan to may police violation_anonymized791b166.csv
+  Total records : 298,450
+  Date range    : 2023-11-09  to  2024-04-08
+
+════════════════════════════════════════════════════════════════════════════════
+  1 of 5  |  Most Common Offence Codes in Junction Violations
+════════════════════════════════════════════════════════════════════════════════
+  Code    Violation                                     Count       % of junction records 
+  ----------------------------------------------------------------------------------------
+  112     Wrong Parking                                 87045       52.9%                 
+  113     No Parking                                    64867       39.4%                 
+  107     Parking in Main Road                          5570        3.4%                  
+  116     Defective Number Plate                        3760        2.3%                  
+  105     Parking on Footpath                           918         0.6%                  
+  109     Double Parking                                695         0.4%                  
+  124     Refuse to Go for Hire                         670         0.4%                  
+  104     Parking near Road Crossing                    347         0.2%                  
+  111     Parking near Bustop / School / Hospital       326         0.2%                  
+  125     Demanding Excess Fare                         187         0.1%                  
+  106     Parking near Traffic Light / Zebra            143         0.1%                  
+  108     Parking Opposite Parked Vehicle               88          0.1%                  
+  133     Using Black Film / Tinted Glass               40          0.0%                  
+  144     Without Side Mirror                           14          0.0%                  
+  139     Parking Other than Bus Stop                   14          0.0%                  
+  136     Obstructing Driver                            6           0.0%                  
+  147     HTV Prohibited                                3           0.0%                  
+  140     Rider Not Wearing Helmet                      2           0.0%                  
+  237     2W/3W - Using Mobile Phone                    2           0.0%                  
+  130     Violating Lane Discipline                     2           0.0%                  
+  135     Against One Way / No Entry                    1           0.0%                  
+
+  Total junction records : 164,700  (55.2% of all records)
+
+════════════════════════════════════════════════════════════════════════════════
+  2 of 5  |  Offence Codes Sent to SCITA  (sorted by count)
+════════════════════════════════════════════════════════════════════════════════
+  Code    Violation                                     Count       % of SCITA records  
+  --------------------------------------------------------------------------------------
+  112     Wrong Parking                                 141653      47.3%               
+  113     No Parking                                    119101      39.8%               
+  107     Parking in Main Road                          20888       7.0%                
+  116     Defective Number Plate                        6813        2.3%                
+  105     Parking on Footpath                           3194        1.1%                
+  111     Parking near Bustop / School / Hospital       1935        0.6%                
+  109     Double Parking                                1763        0.6%                
+  104     Parking near Road Crossing                    1445        0.5%                
+  124     Refuse to Go for Hire                         808         0.3%                
+  106     Parking near Traffic Light / Zebra            457         0.2%                
+  108     Parking Opposite Parked Vehicle               416         0.1%                
+  133     Using Black Film / Tinted Glass               227         0.1%                
+  139     Parking Other than Bus Stop                   227         0.1%                
+  125     Demanding Excess Fare                         200         0.1%                
+  144     Without Side Mirror                           41          0.0%                
+  147     HTV Prohibited                                31          0.0%                
+  136     Obstructing Driver                            16          0.0%                
+  135     Against One Way / No Entry                    8           0.0%                
+  110     Fail to Use Safety Belts                      8           0.0%                
+  130     Violating Lane Discipline                     5           0.0%                
+  437     Other - Using Mobile Phone                    1           0.0%                
+  123     Carrying Lengthy Material                     1           0.0%                
+  115     Jumping Traffic Signal                        1           0.0%                
+  134     U-Turn Prohibited                             1           0.0%                
+  146     Stopping on White / Stop Line                 1           0.0%                
+  140     Rider Not Wearing Helmet                      1           0.0%                
+  237     2W/3W - Using Mobile Phone                    1           0.0%                
+
+  Total SCITA records : 299,243  (100.3% of all records)
+
+  Note: SCITA count can exceed total because records with multiple offence
+  codes are counted once per code after exploding the code list.
+
+════════════════════════════════════════════════════════════════════════════════
+  3 of 5  |  Offence Codes by Validation  (sorted by approved count)
+════════════════════════════════════════════════════════════════════════════════
+  Code    Violation                                     Approved    Rejected    Total validated    Approval rate 
+  ---------------------------------------------------------------------------------------------------------------
+  112     Wrong Parking                                 60177       30479       90656              66.4%         
+  113     No Parking                                    57214       20413       77627              73.7%         
+  107     Parking in Main Road                          8578        3959        12537              68.4%         
+  116     Defective Number Plate                        3062        1720        4782               64.0%         
+  105     Parking on Footpath                           1303        648         1951               66.8%         
+  111     Parking near Bustop / School / Hospital       868         507         1375               63.1%         
+  109     Double Parking                                624         413         1037               60.2%         
+  104     Parking near Road Crossing                    624         317         941                66.3%         
+  124     Refuse to Go for Hire                         258         267         525                49.1%         
+  106     Parking near Traffic Light / Zebra            202         114         316                63.9%         
+  108     Parking Opposite Parked Vehicle               171         129         300                57.0%         
+  133     Using Black Film / Tinted Glass               115         42          157                73.2%         
+  125     Demanding Excess Fare                         80          63          143                55.9%         
+  139     Parking Other than Bus Stop                   45          94          139                32.4%         
+  147     HTV Prohibited                                18          6           24                 75.0%         
+  144     Without Side Mirror                           16          7           23                 69.6%         
+  136     Obstructing Driver                            11          2           13                 84.6%         
+  135     Against One Way / No Entry                    4           0           4                  100.0%        
+  110     Fail to Use Safety Belts                      3           4           7                  42.9%         
+  130     Violating Lane Discipline                     1           3           4                  25.0%         
+  140     Rider Not Wearing Helmet                      1           0           1                  100.0%        
+  237     2W/3W - Using Mobile Phone                    1           0           1                  100.0%        
+  134     U-Turn Prohibited                             0           1           1                  0.0%          
+  146     Stopping on White / Stop Line                 0           1           1                  0.0%          
+
+  Total approved : 133,376   |   Total rejected : 59,189
+
+════════════════════════════════════════════════════════════════════════════════
+  4 of 5  |  Offence Code x Vehicle Type  (top 30, sorted by count)
+════════════════════════════════════════════════════════════════════════════════
+  Rank    Code    Violation                                     Vehicle type          Count     
+  ----------------------------------------------------------------------------------------------
+  1       112     Wrong Parking                                 SCOOTER               52839     
+  2       112     Wrong Parking                                 CAR                   46401     
+  3       113     No Parking                                    CAR                   44468     
+  4       113     No Parking                                    SCOOTER               43122     
+  5       112     Wrong Parking                                 MOTOR CYCLE           21585     
+  6       112     Wrong Parking                                 PASSENGER AUTO        21424     
+  7       113     No Parking                                    MOTOR CYCLE           19852     
+  8       113     No Parking                                    PASSENGER AUTO        17212     
+  9       107     Parking in Main Road                          CAR                   9441      
+  10      112     Wrong Parking                                 LGV                   5870      
+  11      112     Wrong Parking                                 MAXI-CAB              5856      
+  12      113     No Parking                                    MAXI-CAB              5827      
+  13      107     Parking in Main Road                          SCOOTER               3636      
+  14      107     Parking in Main Road                          PASSENGER AUTO        3335      
+  15      116     Defective Number Plate                        SCOOTER               2601      
+  16      113     No Parking                                    LGV                   2446      
+  17      112     Wrong Parking                                 GOODS AUTO            2133      
+  18      107     Parking in Main Road                          MOTOR CYCLE           1906      
+  19      116     Defective Number Plate                        PASSENGER AUTO        1846      
+  20      116     Defective Number Plate                        MOTOR CYCLE           1720      
+  21      107     Parking in Main Road                          MAXI-CAB              1571      
+  22      105     Parking on Footpath                           SCOOTER               1431      
+  23      112     Wrong Parking                                 MOPED                 1295      
+  24      112     Wrong Parking                                 PRIVATE BUS           1127      
+  25      112     Wrong Parking                                 BUS (BMTC/KSRTC)      1121      
+  26      105     Parking on Footpath                           MOTOR CYCLE           996       
+  27      113     No Parking                                    MOPED                 925       
+  28      112     Wrong Parking                                 TEMPO                 916       
+  29      113     No Parking                                    GOODS AUTO            859       
+  30      105     Parking on Footpath                           CAR                   823       
+
+════════════════════════════════════════════════════════════════════════════════
+  5 of 5  |  Offence Code x Hour of Day  (top 30, sorted by count)
+════════════════════════════════════════════════════════════════════════════════
+  Rank    Code    Violation                                     Hour (IST)        Count     
+  ------------------------------------------------------------------------------------------
+  1       112     Wrong Parking                                 05:00 - 05:59     18195     
+  2       113     No Parking                                    05:00 - 05:59     16314     
+  3       112     Wrong Parking                                 04:00 - 04:59     15878     
+  4       112     Wrong Parking                                 06:00 - 06:59     14496     
+  5       112     Wrong Parking                                 03:00 - 03:59     13807     
+  6       113     No Parking                                    04:00 - 04:59     13719     
+  7       112     Wrong Parking                                 02:00 - 02:59     12811     
+  8       113     No Parking                                    06:00 - 06:59     12797     
+  9       113     No Parking                                    03:00 - 03:59     12505     
+  10      113     No Parking                                    02:00 - 02:59     12493     
+  11      112     Wrong Parking                                 22:00 - 22:59     12395     
+  12      112     Wrong Parking                                 23:00 - 23:59     12277     
+  13      112     Wrong Parking                                 00:00 - 00:59     12063     
+  14      112     Wrong Parking                                 21:00 - 21:59     11501     
+  15      113     No Parking                                    23:00 - 23:59     11063     
+  16      113     No Parking                                    22:00 - 22:59     10884     
+  17      113     No Parking                                    00:00 - 00:59     10109     
+  18      112     Wrong Parking                                 01:00 - 01:59     9373      
+  19      112     Wrong Parking                                 07:00 - 07:59     8819      
+  20      113     No Parking                                    21:00 - 21:59     8649      
+  21      113     No Parking                                    01:00 - 01:59     8120      
+  22      112     Wrong Parking                                 20:00 - 20:59     6988      
+  23      112     Wrong Parking                                 19:00 - 19:59     6155      
+  24      113     No Parking                                    07:00 - 07:59     6081      
+  25      112     Wrong Parking                                 08:00 - 08:59     5161      
+  26      113     No Parking                                    20:00 - 20:59     5122      
+  27      113     No Parking                                    19:00 - 19:59     4706      
+  28      113     No Parking                                    08:00 - 08:59     3564      
+  29      107     Parking in Main Road                          05:00 - 05:59     2294      
+  30      107     Parking in Main Road                          02:00 - 02:59     2120      
+
+════════════════════════════════════════════════════════════════════════════════
+  Analysis complete.
+════════════════════════════════════════════════════════════════════════════════
