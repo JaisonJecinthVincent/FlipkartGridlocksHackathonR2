@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enforcement Priority Report — Parking Hotspots</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+  .nav-bar { background: #1a2332; color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .nav-bar h1 { font-size: 18px; font-weight: 600; }
+  .nav-bar a { color: #60a5fa; text-decoration: none; font-weight: 500; padding: 6px 16px; border: 1px solid #60a5fa; border-radius: 4px; font-size: 14px; transition: 0.2s; }
+  .nav-bar a:hover { background: #60a5fa; color: #1a2332; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .card { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 20px; }
+  .card h2 { font-size: 16px; font-weight: 600; color: #1a2332; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .stat-box { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; text-align: center; }
+  .stat-box .value { font-size: 28px; font-weight: 700; color: #1a2332; }
+  .stat-box .label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-box.critical { border-top: 3px solid #ef4444; }
+  .stat-box.high { border-top: 3px solid #f97316; }
+  .stat-box.medium { border-top: 3px solid #3b82f6; }
+  .stat-box.total { border-top: 3px solid #1a2332; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f9fafb; color: #6b7280; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; padding: 10px 8px; text-align: left; border-bottom: 2px solid #e5e7eb; }
+  td { padding: 10px 8px; border-bottom: 1px solid #f3f4f6; }
+  tr:hover td { background: #f9fafb; }
+  .tier-critical { color: #ef4444; font-weight: 600; }
+  .tier-high { color: #f97316; font-weight: 600; }
+  .tier-medium { color: #3b82f6; font-weight: 600; }
+  .insights { padding-left: 20px; }
+  .insights li { margin-bottom: 8px; color: #4b5563; }
+  .insights li::marker { color: #1a2332; font-weight: bold; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12px; padding: 20px; }
+  @media (max-width: 768px) { .container { padding: 12px; } .stats { grid-template-columns: repeat(2, 1fr); } table { font-size: 11px; } th, td { padding: 6px 4px; } }
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <h1>Enforcement Priority Report</h1>
+  <a href="hotspot_heatmap.html" target="_blank">View Hotspot Heatmap →</a>
+</div>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="stat-box total">
+      <div class="value">298,450</div>
+      <div class="label">Total Violations</div>
+    </div>
+    <div class="stat-box total">
+      <div class="value">1338</div>
+      <div class="label">Total Hotspots</div>
+    </div>
+    <div class="stat-box critical">
+      <div class="value">455</div>
+      <div class="label">Critical Hotspots</div>
+    </div>
+    <div class="stat-box high">
+      <div class="value">441</div>
+      <div class="label">High Hotspots</div>
+    </div>
+    <div class="stat-box medium">
+      <div class="value">442</div>
+      <div class="label">Medium Hotspots</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tier Summary</h2>
+    <table>
+      <tr><th>Tier</th><th>Hotspots</th><th>Total Violations</th><th>Avg Congestion Score</th></tr>
+      <tr><td><span class="tier-critical">Critical</span></td><td>455</td><td>229,478</td><td>155,867</td></tr>
+      <tr><td><span class="tier-high">High</span></td><td>441</td><td>37,616</td><td>15,439</td></tr>
+      <tr><td><span class="tier-medium">Medium</span></td><td>442</td><td>17,461</td><td>4,116</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Top 20 Priority Hotspots</h2>
+    <table>
+      <tr><th>Rank</th><th>Tier</th><th>Violations</th><th>At Junc%</th><th>Peak Hr%</th><th>Vehicle Imp.</th><th>Approval%</th><th>Score</th><th>Top Vehicles</th></tr>
+      <tr>
+            <td>1</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>3,079</td>
+            <td>100.0%</td>
+            <td>13.6%</td>
+            <td>2.84</td>
+            <td>65.1%</td>
+            <td>2,630,586</td>
+            <td>PASSENGER AUTO, CAR</td>
+        </tr><tr>
+            <td>2</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>5,914</td>
+            <td>100.0%</td>
+            <td>47.2%</td>
+            <td>2.05</td>
+            <td>65.0%</td>
+            <td>2,527,688</td>
+            <td>SCOOTER, PASSENGER AUTO</td>
+        </tr><tr>
+            <td>3</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,088</td>
+            <td>100.0%</td>
+            <td>5.7%</td>
+            <td>1.72</td>
+            <td>62.6%</td>
+            <td>2,373,359</td>
+            <td>SCOOTER, MOTOR CYCLE</td>
+        </tr><tr>
+            <td>4</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,837</td>
+            <td>98.4%</td>
+            <td>19.2%</td>
+            <td>2.33</td>
+            <td>75.7%</td>
+            <td>2,074,272</td>
+            <td>CAR, SCOOTER</td>
+        </tr><tr>
+            <td>5</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,181</td>
+            <td>100.0%</td>
+            <td>22.0%</td>
+            <td>2.92</td>
+            <td>61.0%</td>
+            <td>1,291,764</td>
+            <td>PASSENGER AUTO, SCOOTER</td>
+        </tr><tr>
+            <td>6</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>6,523</td>
+            <td>83.8%</td>
+            <td>12.4%</td>
+            <td>2.47</td>
+            <td>60.4%</td>
+            <td>1,151,850</td>
+            <td>PASSENGER AUTO, SCOOTER</td>
+        </tr><tr>
+            <td>7</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>218</td>
+            <td>100.0%</td>
+            <td>4.6%</td>
+            <td>1.56</td>
+            <td>52.1%</td>
+            <td>946,349</td>
+            <td>SCOOTER, MOTOR CYCLE</td>
+        </tr><tr>
+            <td>8</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>5,792</td>
+            <td>100.0%</td>
+            <td>11.8%</td>
+            <td>1.97</td>
+            <td>77.8%</td>
+            <td>870,044</td>
+            <td>SCOOTER, MOTOR CYCLE</td>
+        </tr><tr>
+            <td>9</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>3,233</td>
+            <td>100.0%</td>
+            <td>22.5%</td>
+            <td>2.38</td>
+            <td>68.8%</td>
+            <td>802,598</td>
+            <td>SCOOTER, PASSENGER AUTO</td>
+        </tr><tr>
+            <td>10</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>717</td>
+            <td>100.0%</td>
+            <td>2.9%</td>
+            <td>1.53</td>
+            <td>62.0%</td>
+            <td>801,280</td>
+            <td>SCOOTER, MOPED</td>
+        </tr><tr>
+            <td>11</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,741</td>
+            <td>100.0%</td>
+            <td>3.4%</td>
+            <td>1.56</td>
+            <td>62.6%</td>
+            <td>793,365</td>
+            <td>SCOOTER, MOTOR CYCLE</td>
+        </tr><tr>
+            <td>12</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>4,863</td>
+            <td>100.0%</td>
+            <td>8.8%</td>
+            <td>1.98</td>
+            <td>76.9%</td>
+            <td>760,732</td>
+            <td>SCOOTER, CAR</td>
+        </tr><tr>
+            <td>13</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>2,556</td>
+            <td>0.0%</td>
+            <td>34.2%</td>
+            <td>2.72</td>
+            <td>67.3%</td>
+            <td>757,962</td>
+            <td>CAR, MAXI-CAB</td>
+        </tr><tr>
+            <td>14</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>2,356</td>
+            <td>0.0%</td>
+            <td>53.5%</td>
+            <td>2.35</td>
+            <td>60.6%</td>
+            <td>720,079</td>
+            <td>SCOOTER, PASSENGER AUTO</td>
+        </tr><tr>
+            <td>15</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,459</td>
+            <td>0.0%</td>
+            <td>2.7%</td>
+            <td>2.75</td>
+            <td>76.5%</td>
+            <td>688,519</td>
+            <td>CAR, PASSENGER AUTO</td>
+        </tr><tr>
+            <td>16</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>682</td>
+            <td>100.0%</td>
+            <td>68.3%</td>
+            <td>2.85</td>
+            <td>59.3%</td>
+            <td>682,256</td>
+            <td>CAR, LGV</td>
+        </tr><tr>
+            <td>17</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>2,453</td>
+            <td>100.0%</td>
+            <td>49.5%</td>
+            <td>2.45</td>
+            <td>79.7%</td>
+            <td>677,468</td>
+            <td>CAR, SCOOTER</td>
+        </tr><tr>
+            <td>18</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,438</td>
+            <td>100.0%</td>
+            <td>10.9%</td>
+            <td>1.57</td>
+            <td>77.3%</td>
+            <td>676,917</td>
+            <td>SCOOTER, MOTOR CYCLE</td>
+        </tr><tr>
+            <td>19</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>3,124</td>
+            <td>100.0%</td>
+            <td>10.8%</td>
+            <td>1.96</td>
+            <td>71.8%</td>
+            <td>657,048</td>
+            <td>SCOOTER, CAR</td>
+        </tr><tr>
+            <td>20</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>2,136</td>
+            <td>56.8%</td>
+            <td>12.8%</td>
+            <td>2.24</td>
+            <td>68.2%</td>
+            <td>648,468</td>
+            <td>SCOOTER, PASSENGER AUTO</td>
+        </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Enforcement Intelligence — Low Approval Zones (&lt;50%)</h2>
+    <p style="color: #6b7280; font-size: 13px; margin-bottom: 12px;">Zones with high violations but low enforcement approval — may need quality review.</p>
+    <table>
+      <tr><th>Rank</th><th>Location</th><th>Violations</th><th>Approval%</th><th>SCITA%</th></tr>
+      <tr>
+            <td>27</td>
+            <td>12.9539, 77.5435</td>
+            <td>597</td>
+            <td>49.5%</td>
+            <td>96.1%</td>
+        </tr><tr>
+            <td>35</td>
+            <td>13.0714, 77.5881</td>
+            <td>3,470</td>
+            <td>45.6%</td>
+            <td>52.9%</td>
+        </tr><tr>
+            <td>72</td>
+            <td>13.0094, 77.6931</td>
+            <td>89</td>
+            <td>16.7%</td>
+            <td>74.2%</td>
+        </tr><tr>
+            <td>73</td>
+            <td>13.0489, 77.4969</td>
+            <td>30</td>
+            <td>37.9%</td>
+            <td>96.7%</td>
+        </tr><tr>
+            <td>79</td>
+            <td>12.9768, 77.5893</td>
+            <td>128</td>
+            <td>29.7%</td>
+            <td>64.1%</td>
+        </tr><tr>
+            <td>97</td>
+            <td>12.9744, 77.5477</td>
+            <td>649</td>
+            <td>45.0%</td>
+            <td>90.1%</td>
+        </tr><tr>
+            <td>110</td>
+            <td>13.1869, 77.6814</td>
+            <td>40</td>
+            <td>45.5%</td>
+            <td>100.0%</td>
+        </tr><tr>
+            <td>121</td>
+            <td>12.9519, 77.7000</td>
+            <td>441</td>
+            <td>49.6%</td>
+            <td>89.6%</td>
+        </tr><tr>
+            <td>151</td>
+            <td>12.8511, 77.6574</td>
+            <td>47</td>
+            <td>36.2%</td>
+            <td>100.0%</td>
+        </tr><tr>
+            <td>172</td>
+            <td>12.9615, 77.6157</td>
+            <td>24</td>
+            <td>36.8%</td>
+            <td>100.0%</td>
+        </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Enforcement Intelligence — High Approval Zones (&gt;80%)</h2>
+    <p style="color: #6b7280; font-size: 13px; margin-bottom: 12px;">Zones where enforcement is already effective.</p>
+    <table>
+      <tr><th>Rank</th><th>Location</th><th>Violations</th><th>Approval%</th></tr>
+      <tr>
+            <td>22</td>
+            <td>12.9717, 77.6581</td>
+            <td>1,221</td>
+            <td>83.7%</td>
+        </tr><tr>
+            <td>25</td>
+            <td>12.9813, 77.5985</td>
+            <td>1,749</td>
+            <td>81.8%</td>
+        </tr><tr>
+            <td>26</td>
+            <td>12.9780, 77.5799</td>
+            <td>2,693</td>
+            <td>81.2%</td>
+        </tr><tr>
+            <td>49</td>
+            <td>12.9714, 77.5977</td>
+            <td>738</td>
+            <td>83.0%</td>
+        </tr><tr>
+            <td>50</td>
+            <td>12.9349, 77.5365</td>
+            <td>190</td>
+            <td>84.5%</td>
+        </tr><tr>
+            <td>53</td>
+            <td>12.9395, 77.5840</td>
+            <td>404</td>
+            <td>97.4%</td>
+        </tr><tr>
+            <td>75</td>
+            <td>12.9360, 77.6158</td>
+            <td>753</td>
+            <td>80.6%</td>
+        </tr><tr>
+            <td>77</td>
+            <td>12.9374, 77.5852</td>
+            <td>282</td>
+            <td>86.0%</td>
+        </tr><tr>
+            <td>95</td>
+            <td>13.0353, 77.5889</td>
+            <td>569</td>
+            <td>80.4%</td>
+        </tr><tr>
+            <td>99</td>
+            <td>13.0036, 77.5500</td>
+            <td>353</td>
+            <td>88.1%</td>
+        </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Recommended Patrol Schedules</h2>
+    <table>
+      <tr><th>Rank</th><th>Tier</th><th>Violations</th><th>Peak Hr%</th><th>Approval%</th><th>Recommendation</th></tr>
+      <tr>
+            <td>#1</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>3,079</td>
+            <td>13.6%</td>
+            <td>65.1%</td>
+            <td>Overnight patrol (current pattern may be optimal)</td>
+        </tr><tr>
+            <td>#2</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>5,914</td>
+            <td>47.2%</td>
+            <td>65.0%</td>
+            <td>Focus on 08:00-10:00, 17:00-20:00</td>
+        </tr><tr>
+            <td>#3</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,088</td>
+            <td>5.7%</td>
+            <td>62.6%</td>
+            <td>Overnight patrol (current pattern may be optimal)</td>
+        </tr><tr>
+            <td>#4</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,837</td>
+            <td>19.2%</td>
+            <td>75.7%</td>
+            <td>Overnight patrol (current pattern may be optimal)</td>
+        </tr><tr>
+            <td>#5</td>
+            <td><span class="tier-critical">Critical</span></td>
+            <td>1,181</td>
+            <td>22.0%</td>
+            <td>61.0%</td>
+            <td>Focus on 08:00-10:00, 17:00-20:00</td>
+        </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Key Insights</h2>
+    <ol class="insights">
+      <li>Enforcement currently peaks at 02:00-06:00 (reactive/overnight model)</li><li>Only 12.6% of violations occur during peak traffic hours (8-10AM, 5-8PM)</li><li>Critical zones need immediate attention — shift enforcement to peak windows</li><li>Zones with low approval rates indicate enforcement quality issues</li><li>Heavy vehicles (buses, trucks) in hotspots amplify congestion impact</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    Generated on 2026-06-16 13:21:48 | Data: 2023-11-09 to 2024-04-08
+  </div>
+
+</div>
+</body>
+</html>

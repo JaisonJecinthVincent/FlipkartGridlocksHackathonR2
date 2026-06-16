@@ -10,8 +10,9 @@ import json
 import webbrowser
 
 CSV_PATH = "E:/Flipkart Gridlocks Hacakthon 2.0 R2/Theme1/jan to may police violation_anonymized791b166.csv"
-OUTPUT_DIR = Path("E:/Flipkart Gridlocks Hacakthon 2.0 R2/Theme2")
+OUTPUT_DIR = Path("E:/Flipkart Gridlocks Hacakthon 2.0 R2/Theme1-Implementation")
 REPORT_FILE = OUTPUT_DIR / "enforcement_priority_report.txt"
+REPORT_HTML_FILE = OUTPUT_DIR / "enforcement_priority_report.html"
 HEATMAP_FILE = OUTPUT_DIR / "hotspot_heatmap.html"
 
 PARKING_CODES = {104, 105, 106, 107, 108, 109, 111, 112, 113, 139}
@@ -302,6 +303,219 @@ def generate_report(hotspots, df_total):
 
     save_report()
 
+def generate_report_html(hotspots, df_total):
+    total_violations = len(df_total)
+    total_hotspots = len(hotspots)
+    date_min = df_total["created_datetime"].min().date()
+    date_max = df_total["created_datetime"].max().date()
+
+    tier_counts = {}
+    tier_violations = {}
+    for t in ["Critical", "High", "Medium"]:
+        td = hotspots[hotspots["tier"] == t]
+        tier_counts[t] = len(td)
+        tier_violations[t] = int(td["violation_count"].sum())
+
+    top20 = hotspots.head(20)
+    low_approval = hotspots[(hotspots["approval_rate"] < 50) & (hotspots["approval_rate"] > 0)].head(10)
+    high_approval = hotspots[hotspots["approval_rate"] > 80].head(10)
+
+    rows_top20 = ""
+    for _, r in top20.iterrows():
+        top_v = ", ".join(list(r["top_vehicles"].keys())[:2])
+        rows_top20 += f"""<tr>
+            <td>{r['rank']}</td>
+            <td><span class="tier-{r['tier'].lower()}">{r['tier']}</span></td>
+            <td>{r['violation_count']:,}</td>
+            <td>{r['pct_at_junction']}%</td>
+            <td>{r['pct_peak_hours']}%</td>
+            <td>{r['avg_vehicle_impact']}</td>
+            <td>{r['approval_rate']}%</td>
+            <td>{r['congestion_score']:,.0f}</td>
+            <td>{top_v}</td>
+        </tr>"""
+
+    rows_low_app = ""
+    for _, r in low_approval.iterrows():
+        loc = f"{r['center_lat']:.4f}, {r['center_lng']:.4f}"
+        rows_low_app += f"""<tr>
+            <td>{r['rank']}</td>
+            <td>{loc}</td>
+            <td>{r['violation_count']:,}</td>
+            <td>{r['approval_rate']}%</td>
+            <td>{r['scita_rate']}%</td>
+        </tr>"""
+
+    rows_high_app = ""
+    for _, r in high_approval.iterrows():
+        loc = f"{r['center_lat']:.4f}, {r['center_lng']:.4f}"
+        rows_high_app += f"""<tr>
+            <td>{r['rank']}</td>
+            <td>{loc}</td>
+            <td>{r['violation_count']:,}</td>
+            <td>{r['approval_rate']}%</td>
+        </tr>"""
+
+    rows_schedule = ""
+    peak_hours_str = "08:00-10:00, 17:00-20:00"
+    for _, r in hotspots.head(5).iterrows():
+        pct_peak = r["pct_peak_hours"]
+        is_peak_daytime = pct_peak > 20
+        schedule = f"Focus on {peak_hours_str}" if is_peak_daytime else "Overnight patrol (current pattern may be optimal)"
+        rows_schedule += f"""<tr>
+            <td>#{r['rank']}</td>
+            <td><span class="tier-{r['tier'].lower()}">{r['tier']}</span></td>
+            <td>{r['violation_count']:,}</td>
+            <td>{pct_peak}%</td>
+            <td>{r['approval_rate']}%</td>
+            <td>{schedule}</td>
+        </tr>"""
+
+    insights = [
+        "Enforcement currently peaks at 02:00-06:00 (reactive/overnight model)",
+        "Only 12.6% of violations occur during peak traffic hours (8-10AM, 5-8PM)",
+        "Critical zones need immediate attention — shift enforcement to peak windows",
+        "Zones with low approval rates indicate enforcement quality issues",
+        "Heavy vehicles (buses, trucks) in hotspots amplify congestion impact",
+    ]
+    rows_insights = "".join(f"<li>{insight}</li>" for insight in insights)
+
+    heatmap_filename = HEATMAP_FILE.name
+    report_filename = REPORT_HTML_FILE.name
+
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enforcement Priority Report — Parking Hotspots</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }}
+  .nav-bar {{ background: #1a2332; color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }}
+  .nav-bar h1 {{ font-size: 18px; font-weight: 600; }}
+  .nav-bar a {{ color: #60a5fa; text-decoration: none; font-weight: 500; padding: 6px 16px; border: 1px solid #60a5fa; border-radius: 4px; font-size: 14px; transition: 0.2s; }}
+  .nav-bar a:hover {{ background: #60a5fa; color: #1a2332; }}
+  .container {{ max-width: 1200px; margin: 0 auto; padding: 24px; }}
+  .card {{ background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 20px; }}
+  .card h2 {{ font-size: 16px; font-weight: 600; color: #1a2332; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; }}
+  .stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 20px; }}
+  .stat-box {{ background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; text-align: center; }}
+  .stat-box .value {{ font-size: 28px; font-weight: 700; color: #1a2332; }}
+  .stat-box .label {{ font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }}
+  .stat-box.critical {{ border-top: 3px solid #ef4444; }}
+  .stat-box.high {{ border-top: 3px solid #f97316; }}
+  .stat-box.medium {{ border-top: 3px solid #3b82f6; }}
+  .stat-box.total {{ border-top: 3px solid #1a2332; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
+  th {{ background: #f9fafb; color: #6b7280; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; padding: 10px 8px; text-align: left; border-bottom: 2px solid #e5e7eb; }}
+  td {{ padding: 10px 8px; border-bottom: 1px solid #f3f4f6; }}
+  tr:hover td {{ background: #f9fafb; }}
+  .tier-critical {{ color: #ef4444; font-weight: 600; }}
+  .tier-high {{ color: #f97316; font-weight: 600; }}
+  .tier-medium {{ color: #3b82f6; font-weight: 600; }}
+  .insights {{ padding-left: 20px; }}
+  .insights li {{ margin-bottom: 8px; color: #4b5563; }}
+  .insights li::marker {{ color: #1a2332; font-weight: bold; }}
+  .footer {{ text-align: center; color: #9ca3af; font-size: 12px; padding: 20px; }}
+  @media (max-width: 768px) {{ .container {{ padding: 12px; }} .stats {{ grid-template-columns: repeat(2, 1fr); }} table {{ font-size: 11px; }} th, td {{ padding: 6px 4px; }} }}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <h1>Enforcement Priority Report</h1>
+  <a href="{heatmap_filename}" target="_blank">View Hotspot Heatmap →</a>
+</div>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="stat-box total">
+      <div class="value">{total_violations:,}</div>
+      <div class="label">Total Violations</div>
+    </div>
+    <div class="stat-box total">
+      <div class="value">{total_hotspots}</div>
+      <div class="label">Total Hotspots</div>
+    </div>
+    <div class="stat-box critical">
+      <div class="value">{tier_counts['Critical']:,}</div>
+      <div class="label">Critical Hotspots</div>
+    </div>
+    <div class="stat-box high">
+      <div class="value">{tier_counts['High']:,}</div>
+      <div class="label">High Hotspots</div>
+    </div>
+    <div class="stat-box medium">
+      <div class="value">{tier_counts['Medium']:,}</div>
+      <div class="label">Medium Hotspots</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tier Summary</h2>
+    <table>
+      <tr><th>Tier</th><th>Hotspots</th><th>Total Violations</th><th>Avg Congestion Score</th></tr>
+      <tr><td><span class="tier-critical">Critical</span></td><td>{tier_counts['Critical']:,}</td><td>{tier_violations['Critical']:,}</td><td>{hotspots[hotspots['tier']=='Critical']['congestion_score'].mean():,.0f}</td></tr>
+      <tr><td><span class="tier-high">High</span></td><td>{tier_counts['High']:,}</td><td>{tier_violations['High']:,}</td><td>{hotspots[hotspots['tier']=='High']['congestion_score'].mean():,.0f}</td></tr>
+      <tr><td><span class="tier-medium">Medium</span></td><td>{tier_counts['Medium']:,}</td><td>{tier_violations['Medium']:,}</td><td>{hotspots[hotspots['tier']=='Medium']['congestion_score'].mean():,.0f}</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Top 20 Priority Hotspots</h2>
+    <table>
+      <tr><th>Rank</th><th>Tier</th><th>Violations</th><th>At Junc%</th><th>Peak Hr%</th><th>Vehicle Imp.</th><th>Approval%</th><th>Score</th><th>Top Vehicles</th></tr>
+      {rows_top20}
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Enforcement Intelligence — Low Approval Zones (&lt;50%)</h2>
+    <p style="color: #6b7280; font-size: 13px; margin-bottom: 12px;">Zones with high violations but low enforcement approval — may need quality review.</p>
+    <table>
+      <tr><th>Rank</th><th>Location</th><th>Violations</th><th>Approval%</th><th>SCITA%</th></tr>
+      {rows_low_app}
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Enforcement Intelligence — High Approval Zones (&gt;80%)</h2>
+    <p style="color: #6b7280; font-size: 13px; margin-bottom: 12px;">Zones where enforcement is already effective.</p>
+    <table>
+      <tr><th>Rank</th><th>Location</th><th>Violations</th><th>Approval%</th></tr>
+      {rows_high_app}
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Recommended Patrol Schedules</h2>
+    <table>
+      <tr><th>Rank</th><th>Tier</th><th>Violations</th><th>Peak Hr%</th><th>Approval%</th><th>Recommendation</th></tr>
+      {rows_schedule}
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Key Insights</h2>
+    <ol class="insights">
+      {rows_insights}
+    </ol>
+  </div>
+
+  <div class="footer">
+    Generated on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | Data: {date_min} to {date_max}
+  </div>
+
+</div>
+</body>
+</html>"""
+
+    REPORT_HTML_FILE.write_text(html, encoding="utf-8")
+    w(f"  HTML report saved to: {REPORT_HTML_FILE}")
+    w()
+
 def generate_heatmap(hotspots, df_total):
     w(divider("-"))
     w("  Generating interactive hotspot heatmap...")
@@ -351,6 +565,14 @@ def generate_heatmap(hotspots, df_total):
     folium.TileLayer("openstreetmap", name="Street Map").add_to(m)
     folium.LayerControl().add_to(m)
 
+    report_filename = REPORT_HTML_FILE.name
+    link_html = f"""
+    <div style="position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 9999; background: #1a2332; padding: 8px 20px; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.3); text-align: center;">
+      <a href="{report_filename}" target="_blank" style="color: #60a5fa; text-decoration: none; font-weight: 600; font-size: 14px;">View Enforcement Priority Report →</a>
+    </div>
+    """
+    m.get_root().html.add_child(folium.Element(link_html))
+
     m.save(str(HEATMAP_FILE))
     w(f"  Heatmap saved to: {HEATMAP_FILE}")
 
@@ -360,12 +582,14 @@ def main():
     hotspots = score_hotspots(df, n_clusters)
 
     generate_report(hotspots, df)
+    generate_report_html(hotspots, df)
     generate_heatmap(hotspots, df)
 
     w()
     w("=" * 80)
     w("  Analysis complete.")
-    w(f"  Report: {REPORT_FILE}")
+    w(f"  Report (txt): {REPORT_FILE}")
+    w(f"  Report (html): {REPORT_HTML_FILE}")
     w(f"  Heatmap: file:///{HEATMAP_FILE}")
     w("=" * 80)
 
