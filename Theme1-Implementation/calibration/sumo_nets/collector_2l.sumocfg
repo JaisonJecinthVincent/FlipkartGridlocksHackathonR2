@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<configuration>
+  <input>
+    <net-file value="E:\Flipkart Gridlocks Hacakthon 2.0 R2\Theme1-Implementation\calibration\sumo_nets\collector_2l.net.xml"/>
+    <route-files value="collector_2l.rou.xml"/>
+  </input>
+  <time>
+    <begin value="0"/>
+    <end value="1800"/>
+  </time>
+  <processing>
+    <ignore-route-errors value="true"/>
+    <time-to-teleport value="-1"/>
+  </processing>
+</configuration>

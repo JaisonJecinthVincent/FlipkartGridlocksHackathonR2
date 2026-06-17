@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="graph_to_sumo">
+  <node id="287905127" lat="12.9818667" lon="77.6043679" />
+  <node id="3741070664" lat="12.9798378" lon="77.6054783" />
+  <node id="578141801" lat="12.9813814" lon="77.6059825" />
+  <node id="578141752" lat="12.9798629" lon="77.6054068" />
+  <node id="1523537066" lat="12.9821393" lon="77.6034959" />
+  <node id="1567429357" lat="12.9824334" lon="77.6060309" />
+  <node id="11432437464" lat="12.977955" lon="77.6066282" />
+  <node id="254665683" lat="12.9804068" lon="77.6038622" />
+  <node id="1449013781" lat="12.9822635" lon="77.6065105" />
+  <node id="287904822" lat="12.9808418" lon="77.6076935" />
+  <node id="1449013782" lat="12.9813042" lon="77.6062262" />
+  <node id="287905080" lat="12.9792685" lon="77.6070952" />
+  <node id="343594553" lat="12.9815657" lon="77.6054118" />
+  <node id="10080463679" lat="12.9815406" lon="77.6079642" />
+  <way id="1006955014">
+    <nd ref="287905080" />
+    <nd ref="287904822" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="1" />
+    <tag k="maxspeed" v="30" />
+    <tag k="oneway" v="yes" />
+    <tag k="name" v="Main Guard Cross Road" />
+  </way>
+  <way id="1237181633">
+    <nd ref="287904822" />
+    <nd ref="1449013782" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="30" />
+    <tag k="oneway" v="yes" />
+    <tag k="name" v="Bowring Hospital Road" />
+  </way>
+  <way id="341555493">
+    <nd ref="1449013782" />
+    <nd ref="578141801" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="30" />
+    <tag k="oneway" v="yes" />
+    <tag k="name" v="Bowring Hospital Road" />
+  </way>
+  <way id="1443305932">
+    <nd ref="578141801" />
+    <nd ref="343594553" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="30" />
+    <tag k="oneway" v="yes" />
+    <tag k="name" v="Bowring Hospital Road" />
+  </way>
+  <way id="1527699275">
+    <nd ref="343594553" />
+    <nd ref="287905127" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="30" />
+    <tag k="oneway" v="yes" />
+    <tag k="name" v="Bowring Hospital Road" />
+  </way>
+</osm>

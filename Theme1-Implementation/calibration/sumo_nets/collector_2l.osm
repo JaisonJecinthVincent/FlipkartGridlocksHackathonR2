@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="graph_to_sumo">
+  <node id="13088924516" lat="13.0704213" lon="77.5871397" />
+  <node id="2829453028" lat="13.0703977" lon="77.5871958" />
+  <node id="10841385478" lat="13.0703225" lon="77.5862321" />
+  <node id="2080209194" lat="13.0703055" lon="77.5862814" />
+  <node id="9871509164" lat="13.0720013" lon="77.5925525" />
+  <node id="9994790348" lat="13.0703397" lon="77.5870595" />
+  <node id="5197405103" lat="13.0697942" lon="77.585606" />
+  <node id="5994706449" lat="13.0720872" lon="77.5925476" />
+  <node id="10171153662" lat="13.0676234" lon="77.5894794" />
+  <node id="9994790365" lat="13.0726914" lon="77.5888847" />
+  <node id="9994790366" lat="13.0726233" lon="77.5889281" />
+  <way id="1103051546">
+    <nd ref="9994790366" />
+    <nd ref="2829453028" />
+    <tag k="highway" v="secondary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="40" />
+    <tag k="oneway" v="yes" />
+    <tag k="name" v="GKVK Road" />
+  </way>
+  <way id="1067043217">
+    <nd ref="2829453028" />
+    <nd ref="13088924516" />
+    <tag k="highway" v="secondary" />
+    <tag k="lanes" v="1" />
+    <tag k="maxspeed" v="30" />
+    <tag k="name" v="GKVK Road" />
+  </way>
+  <way id="1177607102">
+    <nd ref="13088924516" />
+    <nd ref="2080209194" />
+    <tag k="highway" v="secondary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="30" />
+    <tag k="name" v="['Gandhi Vignana Kendra Road', 'GKVK Road', 'Sahakar Nagar Railway Underpass']" />
+  </way>
+  <way id="228607408">
+    <nd ref="2080209194" />
+    <nd ref="13088924516" />
+    <tag k="highway" v="secondary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="30" />
+    <tag k="name" v="['Gandhi Vignana Kendra Road', 'GKVK Road', 'Sahakar Nagar Railway Underpass']" />
+  </way>
+  <way id="1150795411">
+    <nd ref="13088924516" />
+    <nd ref="9994790365" />
+    <tag k="highway" v="secondary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="40" />
+    <tag k="oneway" v="yes" />
+    <tag k="name" v="GKVK Road" />
+  </way>
+</osm>

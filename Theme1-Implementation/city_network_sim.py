@@ -566,8 +566,9 @@ def build_map_per_edge(allr, em, grp, spill=None):
     return all_drops
 
 def main():
+    T0 = datetime.now()
     sec("BENGALURU CITY-SCALE TRAFFIC SIMULATION")
-    w(f"  {datetime.now():%Y-%m-%d %H:%M:%S}")
+    w(f"  {T0:%Y-%m-%d %H:%M:%S}")
     w(f"  OSMnx={OSMNX_OK} Folium={FOLIUM_OK}")
 
     df = load_data()
@@ -617,6 +618,7 @@ def main():
     sec("SIMULATION PER GROUP (per-edge violation levels)")
     allr = {}
     profile_count = 0
+    total_profiles = sum(4 for _ in grp)
     for i, (gk, el) in enumerate(grp.items()):
         w(f"\n  --- Group {i+1}/{len(grp)}: {gk} ---")
         # Cluster edges by vehicle class composition
@@ -627,9 +629,13 @@ def main():
                 em[ek]["profile_id"] = pid
         for pid in sorted(centroids):
             label = f"{gk[1]}_{gk[0]}l_p{pid}"
+            profile_count += 1
+            pct = profile_count / total_profiles * 100
+            elapsed = (datetime.now() - T0).total_seconds()
+            eta = (elapsed / profile_count) * (total_profiles - profile_count) if profile_count > 0 else 0
+            w(f"\n  [{datetime.now():%H:%M:%S}] Profile {profile_count}/{total_profiles} ({pct:.0f}%) | elapsed {elapsed/60:.0f}m {elapsed%60:.0f}s | ETA {eta/60:.0f}m {eta%60:.0f}s | {label}")
             w(f"    Profile {pid}: {centroids[pid]}")
             allr[(gk, pid)] = sim_group_levels(gk, el, label, i, cp=centroids[pid])
-            profile_count += 1
 
     sec("SPILLBACK PROPAGATION (3-hop)")
     spill = compute_spillback(em, allr, iterations=3)
@@ -649,7 +655,9 @@ def main():
     w(f"  Spillback: {spill_edges} edges affected (max depth {max_depth})")
 
     sec("COMPLETE")
+    total_elapsed = (datetime.now() - T0).total_seconds()
     w(f"  {datetime.now():%Y-%m-%d %H:%M:%S}")
+    w(f"  Total runtime: {total_elapsed/60:.1f} minutes")
     w(f"  Map: {OUTPUT_DIR/'city_congestion_map.html'}")
 
 if __name__ == "__main__":

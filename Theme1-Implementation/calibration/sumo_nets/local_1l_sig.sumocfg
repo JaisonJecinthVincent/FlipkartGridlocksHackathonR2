@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<configuration>
+  <input>
+    <net-file value="local_1l_sig.net.xml"/>
+    <route-files value="local_1l_sig.rou.xml"/>
+  </input>
+  <time>
+    <begin value="0"/>
+    <end value="1800"/>
+  </time>
+  <processing>
+    <ignore-route-errors value="true"/>
+    <time-to-teleport value="-1"/>
+  </processing>
+</configuration>

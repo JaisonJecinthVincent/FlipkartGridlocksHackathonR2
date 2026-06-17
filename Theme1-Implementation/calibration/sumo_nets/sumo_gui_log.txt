@@ -1,0 +1,13 @@
+Loading net-file from 'arterial_3l.net.xml' ... done (3ms).
+Loading route-files incrementally from 'arterial_3l.rou.xml'
+Loading done.
+Simulation started with time: 0.00.
+Simulation ended at time: 65.00.
+Performance:
+ Duration: 7.25s
+ Real time factor: 8.96799
+ UPS: 88.024283
+Vehicles:
+ Inserted: 16 (Loaded: 35)
+ Running: 16
+ Waiting: 0

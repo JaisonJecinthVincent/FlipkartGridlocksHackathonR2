@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<routes>
+<vType id="bg_car" accel="2.6" decel="4.5" sigma="0.5" length="4.5" maxSpeed="55"/>
+<vType id="parked" accel="2.6" decel="4.5" length="4.5" color="1,0,0"/>
+<route id="main" edges="1006955014 1237181633 341555493 1443305932 1527699275"/>
+<route id="r_1006955014" edges="1006955014"/>
+<route id="r_1237181633" edges="1237181633"/>
+<route id="r_341555493" edges="341555493"/>
+<route id="r_1443305932" edges="1443305932"/>
+<route id="r_1527699275" edges="1527699275"/>
+<flow id="bg" type="bg_car" route="main" begin="0" end="200" vehsPerHour="600"/>
+</routes>

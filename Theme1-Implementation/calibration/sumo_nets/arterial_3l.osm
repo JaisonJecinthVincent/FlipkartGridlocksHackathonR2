@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="graph_to_sumo">
+  <node id="10723915329" lat="13.183401" lon="77.6796151" />
+  <node id="562174791" lat="13.1835106" lon="77.679604" />
+  <node id="562159337" lat="13.1828882" lon="77.6764226" />
+  <node id="12301712499" lat="13.1929825" lon="77.6809547" />
+  <node id="7278969011" lat="13.1929863" lon="77.6810887" />
+  <node id="12074579671" lat="13.1948414" lon="77.6808895" />
+  <node id="12074579672" lat="13.194742" lon="77.680911" />
+  <way id="898417531">
+    <nd ref="562174791" />
+    <nd ref="12301712499" />
+    <tag k="highway" v="secondary" />
+    <tag k="lanes" v="3" />
+    <tag k="maxspeed" v="60" />
+    <tag k="oneway" v="yes" />
+  </way>
+  <way id="1530791504">
+    <nd ref="12301712499" />
+    <nd ref="12074579672" />
+    <tag k="highway" v="secondary" />
+    <tag k="lanes" v="3" />
+    <tag k="maxspeed" v="60" />
+    <tag k="oneway" v="yes" />
+  </way>
+</osm>
