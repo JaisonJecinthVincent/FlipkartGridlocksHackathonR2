@@ -1,6 +1,6 @@
 ================================================================================
   Parking Hotspot & Congestion-Impact Analysis
-  Generated : 2026-06-16  13:21:37
+  Generated : 2026-06-17  02:01:28
 ================================================================================
   Source: E:/Flipkart Gridlocks Hacakthon 2.0 R2/Theme1/jan to may police violation_anonymized791b166.csv
   Total records loaded: 298,450
@@ -41,58 +41,58 @@
 ================================================================================
   TOP 20 PRIORITY HOTSPOTS
 ================================================================================
-  Rank   Tier       Violations   At Junc%   Peak Hour%     Vehicle Imp. Approval%    Score      Top Vehicles
-  --------------------------------------------------------------------------------------------------------------
-  1      Critical   3079         100.0%     13.6%          2.84         65.1%        2630586.13 PASSENGER AUTO, CAR
-  2      Critical   5914         100.0%     47.2%          2.05         65.0%        2527688.06 SCOOTER, PASSENGER AUTO
-  3      Critical   1088         100.0%     5.7%           1.72         62.6%        2373359.24 SCOOTER, MOTOR CYCLE
-  4      Critical   1837         98.4%      19.2%          2.33         75.7%        2074271.8  CAR, SCOOTER
-  5      Critical   1181         100.0%     22.0%          2.92         61.0%        1291764.1  PASSENGER AUTO, SCOOTER
-  6      Critical   6523         83.8%      12.4%          2.47         60.4%        1151850.13 PASSENGER AUTO, SCOOTER
-  7      Critical   218          100.0%     4.6%           1.56         52.1%        946348.77  SCOOTER, MOTOR CYCLE
-  8      Critical   5792         100.0%     11.8%          1.97         77.8%        870043.73  SCOOTER, MOTOR CYCLE
-  9      Critical   3233         100.0%     22.5%          2.38         68.8%        802598.16  SCOOTER, PASSENGER AUTO
-  10     Critical   717          100.0%     2.9%           1.53         62.0%        801280.27  SCOOTER, MOPED
-  11     Critical   1741         100.0%     3.4%           1.56         62.6%        793365.45  SCOOTER, MOTOR CYCLE
-  12     Critical   4863         100.0%     8.8%           1.98         76.9%        760732.33  SCOOTER, CAR
-  13     Critical   2556         0.0%       34.2%          2.72         67.3%        757961.59  CAR, MAXI-CAB
-  14     Critical   2356         0.0%       53.5%          2.35         60.6%        720079.49  SCOOTER, PASSENGER AUTO
-  15     Critical   1459         0.0%       2.7%           2.75         76.5%        688518.57  CAR, PASSENGER AUTO
-  16     Critical   682          100.0%     68.3%          2.85         59.3%        682255.79  CAR, LGV
-  17     Critical   2453         100.0%     49.5%          2.45         79.7%        677468.08  CAR, SCOOTER
-  18     Critical   1438         100.0%     10.9%          1.57         77.3%        676917.48  SCOOTER, MOTOR CYCLE
-  19     Critical   3124         100.0%     10.8%          1.96         71.8%        657048.19  SCOOTER, CAR
-  20     Critical   2136         56.8%      12.8%          2.24         68.2%        648467.74  SCOOTER, PASSENGER AUTO
+  Rank   Tier       Location                       Violations   At Junc%   Peak Hour%     Vehicle Imp. Approval%    Score      Top Vehicles
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  1      Critical   Meenakshi Koil Street          3079         100.0%     13.6%          2.84         65.1%        2630586.13 PASSENGER AUTO, CAR
+  2      Critical   Mysore Road                    5914         100.0%     47.2%          2.05         65.0%        2527688.06 SCOOTER, PASSENGER AUTO
+  3      Critical   Sri Sankasta Hara Ganapati Temple Road 1088         100.0%     5.7%           1.72         62.6%        2373359.24 SCOOTER, MOTOR CYCLE
+  4      Critical   80 Feet Ring Road              1837         98.4%      19.2%          2.33         75.7%        2074271.8  CAR, SCOOTER
+  5      Critical   Rao Bahadur DGT Road           1181         100.0%     22.0%          2.92         61.0%        1291764.1  PASSENGER AUTO, SCOOTER
+  6      Critical   Kamaraj Road                   6523         83.8%      12.4%          2.47         60.4%        1151850.13 PASSENGER AUTO, SCOOTER
+  7      Critical   22nd Main Road                 218          100.0%     4.6%           1.56         52.1%        946348.77  SCOOTER, MOTOR CYCLE
+  8      Critical   6th Main Road                  5792         100.0%     11.8%          1.97         77.8%        870043.73  SCOOTER, MOTOR CYCLE
+  9      Critical   Silver Jubilee Park Road       3233         100.0%     22.5%          2.38         68.8%        802598.16  SCOOTER, PASSENGER AUTO
+  10     Critical   10th Cross Road                717          100.0%     2.9%           1.53         62.0%        801280.27  SCOOTER, MOPED
+  11     Critical   1st Cross Road                 1741         100.0%     3.4%           1.56         62.6%        793365.45  SCOOTER, MOTOR CYCLE
+  12     Critical   5th Main Road                  4863         100.0%     8.8%           1.98         76.9%        760732.33  SCOOTER, CAR
+  13     Critical   Unnamed Road                   2556         0.0%       34.2%          2.72         67.3%        757961.59  CAR, MAXI-CAB
+  14     Critical   MBT Road                       2356         0.0%       53.5%          2.35         60.6%        720079.49  SCOOTER, PASSENGER AUTO
+  15     Critical   Kadubeesanahalli Underpass     1459         0.0%       2.7%           2.75         76.5%        688518.57  CAR, PASSENGER AUTO
+  16     Critical   Mysore Road                    682          100.0%     68.3%          2.85         59.3%        682255.79  CAR, LGV
+  17     Critical   5th Main Road                  2453         100.0%     49.5%          2.45         79.7%        677468.08  CAR, SCOOTER
+  18     Critical   Palace Road                    1438         100.0%     10.9%          1.57         77.3%        676917.48  SCOOTER, MOTOR CYCLE
+  19     Critical   Kempegowda Road                3124         100.0%     10.8%          1.96         71.8%        657048.19  SCOOTER, CAR
+  20     Critical   AS Char Main Road              2136         56.8%      12.8%          2.24         68.2%        648467.74  SCOOTER, PASSENGER AUTO
 
 
 ================================================================================
   ENFORCEMENT INTELLIGENCE — ZONE ANALYSIS
 ================================================================================
   Zones with HIGH violations + LOW approval (< 50%):
-  Rank   Location                                 Violations   Approval%    SCITA%    
-  --------------------------------------------------------------------------------
-  27     12.9539, 77.5435                         597          49.5         96.1      
-  35     13.0714, 77.5881                         3,470        45.6         52.9      
-  72     13.0094, 77.6931                         89           16.7         74.2      
-  73     13.0489, 77.4969                         30           37.9         96.7      
-  79     12.9768, 77.5893                         128          29.7         64.1      
-  97     12.9744, 77.5477                         649          45.0         90.1      
-  110    13.1869, 77.6814                         40           45.5         100.0     
-  121    12.9519, 77.7000                         441          49.6         89.6      
-  151    12.8511, 77.6574                         47           36.2         100.0     
-  172    12.9615, 77.6157                         24           36.8         100.0     
+  Rank   Location                            Violations   Approval%    SCITA%    
+  ---------------------------------------------------------------------------
+  27     Mysore Road (12.9539, 77.5435)      597          49.5         96.1      
+  35     Sahakar Nagar Road (13.0714, 77.5881) 3,470        45.6         52.9      
+  72     New Police Station Road (13.0094, 77.6931) 89           16.7         74.2      
+  73     Mumbai Bengaluru Highway (13.0489, 77.4969) 30           37.9         96.7      
+  79     Dr Ambedkar Road (12.9768, 77.5893) 128          29.7         64.1      
+  97     Chord Road (12.9744, 77.5477)       649          45.0         90.1      
+  110    Unnamed Road (13.1869, 77.6814)     40           45.5         100.0     
+  121    Outer Ring Road (12.9519, 77.7000)  441          49.6         89.6      
+  151    Road Number 1 (12.8511, 77.6574)    47           36.2         100.0     
+  172    ORC Road (12.9615, 77.6157)         24           36.8         100.0     
 
   Zones where enforcement is already effective (approval > 80%):
-  Rank 22   12.9717, 77.6581                         Violations: 1,221     Approval: 83.7%
-  Rank 25   12.9813, 77.5985                         Violations: 1,749     Approval: 81.8%
-  Rank 26   12.9780, 77.5799                         Violations: 2,693     Approval: 81.2%
-  Rank 49   12.9714, 77.5977                         Violations: 738       Approval: 83.0%
-  Rank 50   12.9349, 77.5365                         Violations: 190       Approval: 84.5%
-  Rank 53   12.9395, 77.5840                         Violations: 404       Approval: 97.4%
-  Rank 75   12.9360, 77.6158                         Violations: 753       Approval: 80.6%
-  Rank 77   12.9374, 77.5852                         Violations: 282       Approval: 86.0%
-  Rank 95   13.0353, 77.5889                         Violations: 569       Approval: 80.4%
-  Rank 99   13.0036, 77.5500                         Violations: 353       Approval: 88.1%
+  Rank 22   Pusa Thippasandra Main Road (12.9717, 77.6581) Violations: 1,221     Approval: 83.7%
+  Rank 25   Cunningham Road (12.9813, 77.5985)            Violations: 1,749     Approval: 81.8%
+  Rank 26   2nd Main Road (12.9780, 77.5799)              Violations: 2,693     Approval: 81.2%
+  Rank 49   Walton Road (12.9714, 77.5977)                Violations: 738       Approval: 83.0%
+  Rank 50   8th Main Road (12.9349, 77.5365)              Violations: 190       Approval: 84.5%
+  Rank 53   9th Main Road (12.9395, 77.5840)              Violations: 404       Approval: 97.4%
+  Rank 75   20th Main Road (12.9360, 77.6158)             Violations: 753       Approval: 80.6%
+  Rank 77   T Mariyappa Road (12.9374, 77.5852)           Violations: 282       Approval: 86.0%
+  Rank 95   Bellary Road (13.0353, 77.5889)               Violations: 569       Approval: 80.4%
+  Rank 99   19th Main Road (13.0036, 77.5500)             Violations: 353       Approval: 88.1%
 
 
 ================================================================================

@@ -186,10 +186,15 @@ def score_hotspots(df, n_clusters):
             lambda x: parse_list(x)
         ).explode().value_counts().head(3).to_dict()
 
+        loc_series = chunk["location"].dropna()
+        top_location = loc_series.mode().iloc[0] if not loc_series.empty else ""
+        short_location = top_location.split(",")[0].strip() if top_location else ""
+
         hotspot_records.append({
             "cluster": cid,
             "center_lat": center_lat,
             "center_lng": center_lng,
+            "location_name": short_location,
             "radius_m": round(radius, 1),
             "violation_count": count,
             "density_score": round(density, 2),
@@ -250,13 +255,14 @@ def generate_report(hotspots, df_total):
 
     w()
     section("TOP 20 PRIORITY HOTSPOTS")
-    fmt = "  {:<6} {:<10} {:<12} {:<10} {:<14} {:<12} {:<12} {:<10} {}"
-    w(fmt.format("Rank", "Tier", "Violations", "At Junc%", "Peak Hour%", "Vehicle Imp.", "Approval%", "Score", "Top Vehicles"))
-    w("  " + "-" * 110)
+    fmt = "  {:<6} {:<10} {:<30} {:<12} {:<10} {:<14} {:<12} {:<12} {:<10} {}"
+    w(fmt.format("Rank", "Tier", "Location", "Violations", "At Junc%", "Peak Hour%", "Vehicle Imp.", "Approval%", "Score", "Top Vehicles"))
+    w("  " + "-" * 140)
     for _, r in hotspots.head(20).iterrows():
         top_v = ", ".join(list(r["top_vehicles"].keys())[:2])
+        loc_name = r.get("location_name", "")
         w(fmt.format(
-            r["rank"], r["tier"], r["violation_count"],
+            r["rank"], r["tier"], loc_name, r["violation_count"],
             f"{r['pct_at_junction']}%", f"{r['pct_peak_hours']}%",
             r["avg_vehicle_impact"], f"{r['approval_rate']}%",
             r["congestion_score"], top_v
@@ -266,19 +272,23 @@ def generate_report(hotspots, df_total):
     section("ENFORCEMENT INTELLIGENCE — ZONE ANALYSIS")
 
     w("  Zones with HIGH violations + LOW approval (< 50%):")
-    w(f"  {'Rank':<6} {'Location':<40} {'Violations':<12} {'Approval%':<12} {'SCITA%':<10}")
-    w("  " + "-" * 80)
+    w(f"  {'Rank':<6} {'Location':<35} {'Violations':<12} {'Approval%':<12} {'SCITA%':<10}")
+    w("  " + "-" * 75)
     low_approval = hotspots[(hotspots["approval_rate"] < 50) & (hotspots["approval_rate"] > 0)]
     for _, r in low_approval.head(10).iterrows():
         loc = f"{r['center_lat']:.4f}, {r['center_lng']:.4f}"
-        w(f"  {r['rank']:<6} {loc:<40} {r['violation_count']:<12,} {r['approval_rate']:<12.1f} {r['scita_rate']:<10.1f}")
+        loc_name = r.get("location_name", "")
+        display = f"{loc_name} ({loc})" if loc_name else loc
+        w(f"  {r['rank']:<6} {display:<35} {r['violation_count']:<12,} {r['approval_rate']:<12.1f} {r['scita_rate']:<10.1f}")
 
     w()
     w("  Zones where enforcement is already effective (approval > 80%):")
     high_approval = hotspots[hotspots["approval_rate"] > 80]
     for _, r in high_approval.head(10).iterrows():
         loc = f"{r['center_lat']:.4f}, {r['center_lng']:.4f}"
-        w(f"  Rank {r['rank']:<4} {loc:<40} Violations: {r['violation_count']:<8,}  Approval: {r['approval_rate']:.1f}%")
+        loc_name = r.get("location_name", "")
+        display = f"{loc_name} ({loc})" if loc_name else loc
+        w(f"  Rank {r['rank']:<4} {display:<45} Violations: {r['violation_count']:<8,}  Approval: {r['approval_rate']:.1f}%")
 
     w()
     section("RECOMMENDED PATROL SCHEDULES")
@@ -323,9 +333,11 @@ def generate_report_html(hotspots, df_total):
     rows_top20 = ""
     for _, r in top20.iterrows():
         top_v = ", ".join(list(r["top_vehicles"].keys())[:2])
+        loc_name = r.get("location_name", "")
         rows_top20 += f"""<tr>
             <td>{r['rank']}</td>
             <td><span class="tier-{r['tier'].lower()}">{r['tier']}</span></td>
+            <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{loc_name}</td>
             <td>{r['violation_count']:,}</td>
             <td>{r['pct_at_junction']}%</td>
             <td>{r['pct_peak_hours']}%</td>
@@ -338,9 +350,10 @@ def generate_report_html(hotspots, df_total):
     rows_low_app = ""
     for _, r in low_approval.iterrows():
         loc = f"{r['center_lat']:.4f}, {r['center_lng']:.4f}"
+        loc_name = r.get("location_name", "")
         rows_low_app += f"""<tr>
             <td>{r['rank']}</td>
-            <td>{loc}</td>
+            <td>{loc_name}<br><span style="font-size:11px;color:#9ca3af">{loc}</span></td>
             <td>{r['violation_count']:,}</td>
             <td>{r['approval_rate']}%</td>
             <td>{r['scita_rate']}%</td>
@@ -349,9 +362,10 @@ def generate_report_html(hotspots, df_total):
     rows_high_app = ""
     for _, r in high_approval.iterrows():
         loc = f"{r['center_lat']:.4f}, {r['center_lng']:.4f}"
+        loc_name = r.get("location_name", "")
         rows_high_app += f"""<tr>
             <td>{r['rank']}</td>
-            <td>{loc}</td>
+            <td>{loc_name}<br><span style="font-size:11px;color:#9ca3af">{loc}</span></td>
             <td>{r['violation_count']:,}</td>
             <td>{r['approval_rate']}%</td>
         </tr>"""
@@ -466,7 +480,7 @@ def generate_report_html(hotspots, df_total):
   <div class="card">
     <h2>Top 20 Priority Hotspots</h2>
     <table>
-      <tr><th>Rank</th><th>Tier</th><th>Violations</th><th>At Junc%</th><th>Peak Hr%</th><th>Vehicle Imp.</th><th>Approval%</th><th>Score</th><th>Top Vehicles</th></tr>
+      <tr><th>Rank</th><th>Tier</th><th>Location</th><th>Violations</th><th>At Junc%</th><th>Peak Hr%</th><th>Vehicle Imp.</th><th>Approval%</th><th>Score</th><th>Top Vehicles</th></tr>
       {rows_top20}
     </table>
   </div>
@@ -573,8 +587,19 @@ def generate_heatmap(hotspots, df_total):
     """
     m.get_root().html.add_child(folium.Element(link_html))
 
-    m.save(str(HEATMAP_FILE))
-    w(f"  Heatmap saved to: {HEATMAP_FILE}")
+    try:
+        m.save(str(HEATMAP_FILE))
+        w(f"  Heatmap saved to: {HEATMAP_FILE}")
+    except OSError as e:
+        w(f"  ERROR: Cannot write to {HEATMAP_FILE.name} - {e}")
+        w()
+        w("  The file is locked by another process. To fix:")
+        w("  1. Press Win+R, type 'resmon' and press Enter")
+        w("  2. Go to the CPU tab")
+        w("  3. In 'Associated Handles', search for 'hotspot_heatmap'")
+        w("  4. Right-click the holding process -> End Process")
+        w("  5. Or close all browser tabs showing this file")
+        w("  6. Then re-run this script")
 
 def main():
     df = load_and_filter_data()

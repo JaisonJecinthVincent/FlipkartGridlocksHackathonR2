@@ -1,0 +1,61 @@
+
+================================================================================
+  TRAFFIC CONGESTION SIMULATION
+================================================================================
+  Generated: 2026-06-17 02:07:33
+  OSMnx available: True
+Loading parking violation data...
+  Loaded 298,450 parking violations, 1338 hotspots
+
+================================================================================
+  SIMULATION SETUP
+================================================================================
+  Hotspot (12.9816, 77.6102): 6,523.0 violations -> density 0.120
+  Hotspot (12.9643, 77.5764): 5,914.0 violations -> density 0.120
+  Hotspot (12.9775, 77.5760): 5,792.0 violations -> density 0.120
+  Hotspot (12.9763, 77.5778): 4,863.0 violations -> density 0.120
+  Hotspot (13.0714, 77.5881): 3,470.0 violations -> density 0.120
+  Hotspot (12.9339, 77.6907): 3,424.0 violations -> density 0.120
+  Hotspot (12.9818, 77.6081): 3,357.0 violations -> density 0.120
+  Hotspot (12.9642, 77.5777): 3,233.0 violations -> density 0.120
+  Hotspot (12.9758, 77.5761): 3,124.0 violations -> density 0.120
+  Hotspot (12.9840, 77.6036): 3,079.0 violations -> density 0.120
+  Average violation density: 0.120
+  Road length: 500 cells, Lanes: 2, Max speed: 5
+  Timesteps: 1200, Vehicle density: 0.08
+
+
+================================================================================
+  RUNNING SIMULATIONS
+================================================================================
+  Running 'baseline' (violation density=0.000)...
+    DEBUG: 60 vehicles, 0 violation blocks
+    DEBUG: avg speed first 50 steps = 4.768
+    Avg Speed: 4.75 | Throughput: 0.6 | Queue: 0
+  Running 'current' (violation density=0.120)...
+    DEBUG: 62 vehicles, 60 violation blocks
+    DEBUG: avg speed first 50 steps = 2.483
+    Avg Speed: 2.47 | Throughput: 0.3 | Queue: 5
+  Running 'mitigated' (violation density=0.060)...
+    DEBUG: 58 vehicles, 30 violation blocks
+    DEBUG: avg speed first 50 steps = 3.087
+    Avg Speed: 2.98 | Throughput: 0.4 | Queue: 4
+
+================================================================================
+  IMPACT SUMMARY
+================================================================================
+  Baseline avg speed:  4.75
+  Current avg speed:   2.47 (48.1% drop)
+  Mitigated avg speed: 2.98 (37.3% drop)
+  Potential recovery:  22% of lost speed recovered with 50% enforcement
+
+--------------------------------------------------------------------------------
+  Generating traffic simulation HTML report...
+--------------------------------------------------------------------------------
+  HTML saved to: E:\Flipkart Gridlocks Hacakthon 2.0 R2\Theme1-Implementation\traffic_simulation_report.html
+
+================================================================================
+  FILES
+================================================================================
+  Simulation Report (HTML): E:\Flipkart Gridlocks Hacakthon 2.0 R2\Theme1-Implementation\traffic_simulation_report.html
+  Congestion Impact (TXT): E:\Flipkart Gridlocks Hacakthon 2.0 R2\Theme1-Implementation\congestion_impact_report.txt
