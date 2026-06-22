@@ -1,0 +1,8 @@
+pandas>=1.5
+numpy>=1.23
+scikit-learn>=1.2
+xgboost>=1.7
+folium>=0.14
+osmnx>=1.3
+shapely>=2.0
+geopandas>=0.12

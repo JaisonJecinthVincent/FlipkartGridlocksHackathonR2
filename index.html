@@ -7,10 +7,11 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-  .container { max-width: 720px; padding: 40px 24px; text-align: center; }
+  .container { max-width: 800px; padding: 40px 24px; text-align: center; }
   .badge { display: inline-block; background: #1e293b; color: #60a5fa; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 20px; }
   h1 { font-size: 32px; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
   .subtitle { font-size: 16px; color: #94a3b8; margin-bottom: 40px; }
+  .section-label { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; text-align: left; margin: 24px 0 12px; font-weight: 600; }
   .cards { display: grid; gap: 16px; }
   .card { display: block; background: #1e293b; border-radius: 12px; padding: 24px; text-decoration: none; color: inherit; border: 1px solid #334155; transition: all 0.2s; text-align: left; }
   .card:hover { border-color: #60a5fa; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(96, 165, 250, 0.15); }
@@ -18,49 +19,80 @@
   .card-title { font-size: 18px; font-weight: 600; color: #f8fafc; margin-bottom: 4px; }
   .card-desc { font-size: 14px; color: #94a3b8; line-height: 1.5; }
   .card-arrow { float: right; color: #60a5fa; font-size: 20px; margin-top: -28px; }
+  .card.new { border-color: #22c55e30; }
+  .card.new .card-badge { display: inline-block; background: #22c55e20; color: #22c55e; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; margin-bottom: 6px; }
   .footer { margin-top: 40px; font-size: 13px; color: #475569; }
-  .footer a { color: #60a5fa; text-decoration: none; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
   .stat { background: #1e293b; border-radius: 8px; padding: 16px; border: 1px solid #334155; }
   .stat-value { font-size: 24px; font-weight: 700; color: #f8fafc; }
   .stat-label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+  .run-box { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: left; }
+  .run-box h3 { font-size: 14px; color: #f8fafc; margin-bottom: 8px; }
+  .run-cmd { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 12px 16px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; color: #22c55e; margin: 8px 0; overflow-x: white-space: pre; }
   @media (max-width: 480px) { h1 { font-size: 24px; } .stats { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="badge">Theme 2 — Parking Intelligence</div>
-  <h1>AI-Driven Parking Hotspot Analysis</h1>
-  <p class="subtitle">Detecting illegal parking hotspots and quantifying congestion impact in Bengaluru</p>
+  <h1>AI-Driven Parking Intelligence Platform</h1>
+  <p class="subtitle">End-to-end pipeline: Detect hotspots, simulate congestion, predict violations, optimize enforcement</p>
+
+  <div class="section-label">Complete Pipeline Output</div>
 
   <div class="cards">
-    <a href="Theme1-Implementation/hotspot_heatmap.html" class="card" target="_blank">
+    <a href="outputs/master_report.html" class="card new" target="_blank">
+      <div class="card-badge">NEW</div>
+      <div class="card-icon">📊</div>
+      <div class="card-arrow">→</div>
+      <div class="card-title">Master Dashboard</div>
+      <div class="card-desc">Complete pipeline output: per-hotspot simulation results (speed drop, travel time increase, vehicle-minutes lost), tier classification, patrol schedules, prediction forecasts, and key insights.</div>
+    </a>
+
+    <a href="outputs/prediction_heatmap.html" class="card new" target="_blank">
+      <div class="card-badge">NEW</div>
+      <div class="card-icon">🔮</div>
+      <div class="card-arrow">→</div>
+      <div class="card-title">Violation Prediction Map</div>
+      <div class="card-desc">XGBoost model predicts violation probability per zone per hour for tomorrow. Heatmap shows risk levels with peak-hour critical zones highlighted.</div>
+    </a>
+
+    <a href="outputs/hotspot_heatmap.html" class="card" target="_blank">
       <div class="card-icon">🗺️</div>
       <div class="card-arrow">→</div>
       <div class="card-title">Interactive Hotspot Heatmap</div>
-      <div class="card-desc">Visualize 1,338 parking violation hotspots across Bengaluru. Color-coded by severity (Critical / High / Medium) with clickable markers showing congestion scores, enforcement approval rates, and vehicle composition.</div>
+      <div class="card-desc">1,338 parking violation hotspots across Bengaluru. Color-coded by severity with clickable markers showing simulation results (speed drop, veh-mins lost).</div>
     </a>
 
-    <a href="Theme1-Implementation/enforcement_priority_report.html" class="card" target="_blank">
-      <div class="card-icon">📊</div>
-      <div class="card-arrow">→</div>
-      <div class="card-title">Enforcement Priority Report</div>
-      <div class="card-desc">Ranked priority list of all hotspots with congestion-impact scores, junction proximity analysis, temporal profiles, enforcement intelligence (approval rates), and recommended patrol schedules.</div>
-    </a>
-
-    <a href="Theme1-Implementation/city_congestion_map.html" class="card" target="_blank">
+    <a href="outputs/city_congestion_map.html" class="card" target="_blank">
       <div class="card-icon">🏙️</div>
       <div class="card-arrow">→</div>
       <div class="card-title">City-Scale Congestion Map</div>
-      <div class="card-desc">Full Bengaluru OSMnx road network with 298K violations mapped to 17,299 road edges. Multi-class CA simulation (2W, Car, Auto, LGV, Bus, Truck) across 8 road groups, colored by speed drop percentage.</div>
+      <div class="card-desc">Full Bengaluru road network with 298K violations mapped to 17K edges. Multi-class CA simulation (2W, Car, Auto, LGV, Bus, Truck) with spillback propagation.</div>
     </a>
 
-    <a href="Theme1-Implementation/traffic_simulation_report.html" class="card" target="_blank">
+    <a href="outputs/traffic_simulation_report.html" class="card" target="_blank">
       <div class="card-icon">🚦</div>
       <div class="card-arrow">→</div>
-      <div class="card-title">Traffic Congestion Simulation</div>
-      <div class="card-desc">Nagel-Schreckenberg cellular automaton simulation mapping parking violations to lane-blocking congestion. Compare baseline, current, and mitigated (50% enforcement) scenarios.</div>
+      <div class="card-title">Traffic Simulation</div>
+      <div class="card-desc">Nagel-Schreckenberg CA simulation: baseline vs current vs mitigated scenarios. Interactive canvas chart with speed, throughput, and queue metrics.</div>
     </a>
+
+    <a href="outputs/enforcement_priority_report.html" class="card" target="_blank">
+      <div class="card-icon">📋</div>
+      <div class="card-arrow">→</div>
+      <div class="card-title">Enforcement Priority Report</div>
+      <div class="card-desc">Ranked hotspot priority list with congestion scores, junction analysis, temporal profiles, enforcement intelligence, and patrol schedules.</div>
+    </a>
+  </div>
+
+  <div class="section-label">Quick Start</div>
+
+  <div class="run-box">
+    <h3>Run the complete pipeline</h3>
+    <div class="run-cmd">.\venv\Scripts\python.exe src/pipeline.py</div>
+    <h3 style="margin-top:12px">Run individual modules</h3>
+    <div class="run-cmd">.\venv\Scripts\python.exe src/parking_hotspot_analysis.py<br>.\venv\Scripts\python.exe src/city_network_sim.py<br>.\venv\Scripts\python.exe src/prediction_model.py<br>.\venv\Scripts\python.exe src/simulation_bridge.py</div>
   </div>
 
   <div class="stats">
@@ -73,13 +105,25 @@
       <div class="stat-label">Hotspots Detected</div>
     </div>
     <div class="stat">
-      <div class="stat-value">455</div>
-      <div class="stat-label">Critical Zones</div>
+      <div class="stat-value">50</div>
+      <div class="stat-label">Simulated Per-Hotspot</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">3</div>
+      <div class="stat-label">Scenarios x 5 MC Runs</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">XGBoost</div>
+      <div class="stat-label">Prediction Model</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">6-Class</div>
+      <div class="stat-label">Vehicle Simulation</div>
     </div>
   </div>
 
   <div class="footer">
-    Flipkart Gridlocks Hackathon R2 — Built with Python, Folium, Scikit-learn & Pandas
+    Flipkart Gridlocks Hackathon R2 — Built with Python, XGBoost, NaSch CA, Folium, Scikit-learn & Pandas
   </div>
 </div>
 </body>

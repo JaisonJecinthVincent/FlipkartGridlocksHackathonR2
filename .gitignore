@@ -1,3 +1,26 @@
-cache/01e6039b6ca3ab0514518f8f19fc560b715c2bfa.json
+# Python caches
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Environments
+venv/
+env/
+.env
+
+# Datasets
+data/
+*.csv
+
+# Map Caches
+.cache
+cache/
+
+# IDEs
+.vscode/
+.idea/
+
+# Generated outputs
+# (Uncomment the line below if you want to prevent generated reports from being tracked)
+# outputs/
